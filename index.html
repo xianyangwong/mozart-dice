@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Musikalisches Wurfelspiel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="topbar">
+        <label class="language-switcher" for="language-select">
+          <span id="language-label">Language</span>
+          <select id="language-select">
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+          </select>
+        </label>
+      </div>
+
+      <section class="hero">
+        <p id="hero-eyebrow" class="eyebrow">Mozart's Musical Dice Game</p>
+        <h1 id="hero-title">Generate a minuet, hear it, and shape the phrases yourself.</h1>
+        <p id="hero-lede" class="lede">
+          This browser app keeps the spirit of <em>Musikalisches Wurfelspiel</em> while arranging
+          local phrase audio into a fresh minuetto.
+        </p>
+      </section>
+
+      <section class="controls card">
+        <div class="button-row">
+          <button id="generate-button" class="primary">Roll New Minuet</button>
+          <button id="play-button">Play Minuet</button>
+          <button id="stop-button">Stop</button>
+        </div>
+
+        <div class="control-grid">
+          <label class="field">
+            <span id="engine-label">Engine</span>
+            <input id="engine-input" type="text" value="Local fragment randomiser" readonly />
+          </label>
+
+          <label class="field">
+            <span id="seed-label">Seed</span>
+            <input
+              id="seed-input"
+              type="text"
+              placeholder="Optional repeatable seed"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+
+        <div class="stats" id="stats"></div>
+      </section>
+
+      <section class="legend card">
+        <p id="legend-copy">
+          Pick which original minuetti may contribute phrases, explore the phrase grid, and play a
+          newly assembled 24-measure minuetto.
+        </p>
+      </section>
+
+      <section class="card originals">
+        <div class="section-head">
+          <div>
+            <p id="originals-kicker" class="measure-label">Original Minuetti</p>
+            <h2 id="originals-title" class="section-title">Hear the complete source pieces</h2>
+          </div>
+        </div>
+        <div id="originals-grid" class="originals-grid"></div>
+      </section>
+
+      <section class="card filters">
+        <div class="section-head">
+          <div>
+            <p id="filters-kicker" class="measure-label">Sources</p>
+            <h2 id="filters-title" class="section-title">Choose which minuetti feed the randomiser</h2>
+          </div>
+        </div>
+        <div id="source-filters" class="filter-grid"></div>
+      </section>
+
+      <section class="card phrase-browser">
+        <div class="section-head">
+          <div>
+            <p id="browser-kicker" class="measure-label">Phrase Grid</p>
+            <h2 id="browser-title" class="section-title">Play any phrase directly</h2>
+          </div>
+        </div>
+        <div id="phrase-grid" class="phrase-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="card score-panel">
+        <div class="section-head">
+          <div>
+            <p id="score-kicker" class="measure-label">Score Panel</p>
+            <h2 id="score-title" class="section-title">Follow the generated musical form</h2>
+          </div>
+        </div>
+        <section id="score" class="score-panel-grid" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
